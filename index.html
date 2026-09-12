@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Groove Records — Магазин виниловых пластинок</title>
   <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/index.css"/>
 </head>
 <body>
 
@@ -37,16 +38,116 @@
 </header>
 
 <!-- Первый экран -->
+<section class="hero page-offset">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-inner">
 
+      <!-- Текст -->
+      <div class="hero-text">
+        <div class="hero-eyebrow">
+          <span class="hero-line"></span>
+          <span class="hero-eyebrow-label">Редкие издания · Оригинальный звук</span>
+        </div>
+        <h1 class="hero-title">
+          Музыка,<br>которую <em>слышно</em><br>душой
+        </h1>
+        <p class="hero-subtitle">
+          Коллекция редких и классических виниловых пластинок — от джаза до электроники.
+          Каждая пластинка — история, записанная в канавках.
+        </p>
+        <div class="hero-actions">
+          <a href="catalog.html" class="btn btn-gold">Смотреть каталог</a>
+          <button class="btn btn-outline" id="btnAbout">О нас</button>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">800+</div>
+            <div class="stat-label">Пластинок в наличии</div>
+          </div>
+          <div>
+            <div class="stat-num">12</div>
+            <div class="stat-label">Лет на рынке</div>
+          </div>
+          <div>
+            <div class="stat-num">2500</div>
+            <div class="stat-label">Довольных клиентов</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Слайдер виниловых пластинок -->
+      <div class="hero-visual">
+        <div class="hero-slider">
+          <div class="hero-slide active" data-id="VM-001"></div>
+          <div class="hero-slide" data-id="VM-002"></div>
+          <div class="hero-slide" data-id="VM-006"></div>
+        </div>
+        <div class="hero-slider-controls">
+          <button class="slider-btn" id="hero-prev">&#8592;</button>
+          <button class="slider-btn" id="hero-next">&#8594;</button>
+        </div>
+        <div class="hero-slide-info" id="heroSlideInfo"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
 
 <!-- Новинки -->
-
+<section class="new-section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">— Свежие поступления</div>
+        <h2 class="section-title">Новинки недели</h2>
+      </div>
+      <a href="catalog.html" class="btn btn-outline">Весь каталог →</a>
+    </div>
+    <div class="new-grid" id="newGrid"></div>
+  </div>
+</section>
 
 <!-- Преимущества -->
-
+<section class="why-section">
+  <div class="container">
+    <div class="section-label">— Почему мы</div>
+    <h2 class="section-title">Качество, которое слышно</h2>
+    <div class="why-features">
+      <div class="why-feature">
+        <h3 class="why-title">Оригинальные издания</h3>
+        <p class="why-text">Только подлинные пластинки от проверенных поставщиков из США, Великобритании и Германии.</p>
+      </div>
+      <div class="why-feature">
+        <h3 class="why-title">Бережная упаковка</h3>
+        <p class="why-text">Каждая пластинка упакована в специальные конверты и коробки, защищающие от повреждений при доставке.</p>
+      </div>
+      <div class="why-feature">
+        <h3 class="why-title">Проверка состояния</h3>
+        <p class="why-text">Каждая пластинка прослушивается и проверяется нашими экспертами перед отправкой.</p>
+      </div>
+      <div class="why-feature">
+        <h3 class="why-title">Возврат 14 дней</h3>
+        <p class="why-text">Если пластинка не соответствует описанию — вернём деньги без лишних вопросов.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- Переход в каталог -->
-
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <div class="section-label">— Не нашли нужное?</div>
+        <h2 class="cta-title">Закажите поиск редкой пластинки</h2>
+        <p class="cta-text">Оставьте заявку и мы найдём нужный альбом в нашей сети поставщиков по всему миру.</p>
+      </div>
+      <a href="checkout.html" class="btn btn-gold">Оставить заявку</a>
+    </div>
+  </div>
+</section>
 
 <!-- Подвал -->
 <footer class="site-footer">
@@ -91,5 +192,78 @@
   </div>
 </footer>
 
+<!-- Модалка «о нас» -->
+<div class="modal-overlay" id="aboutModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">×</button>
+    <div class="modal-label">— О компании</div>
+    <h2 class="modal-title">Groove Records</h2>
+    <p class="modal-text">Мы — магазин виниловых пластинок с 2013 года. Наша коллекция насчитывает более 800 оригинальных изданий со всего мира: джаз, рок, классика, электроника.</p>
+    <p class="modal-text">Каждая пластинка в нашем магазине проходит проверку состояния и грейдинг по международным стандартам Goldmine.</p>
+    <div class="modal-stats">
+      <div>
+        <div class="modal-stat-num">800+</div>
+        <div class="modal-stat-label">Пластинок</div>
+      </div>
+      <div>
+        <div class="modal-stat-num">12</div>
+        <div class="modal-stat-label">Лет опыта</div>
+      </div>
+      <div>
+        <div class="modal-stat-num">2500</div>
+        <div class="modal-stat-label">Клиентов</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Тост -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✓</span>
+  <div class="toast-text">Добавлено: <strong class="toast-title"></strong></div>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+  // Карусель на главной + новинки
+  document.addEventListener('DOMContentLoaded', () => {
+    const slides = document.querySelectorAll('.hero-slide');
+    const info   = document.getElementById('heroSlideInfo');
+    let cur = 0;
+
+    // Заполняем слайды обложками
+    slides.forEach(s => {
+      const rec = RECORDS.find(r => r.id === s.dataset.id);
+      if (rec) s.innerHTML = `<img src="${COVERS[rec.genre]}" alt="${rec.title}" style="width:100%;height:100%;object-fit:cover;"/>`;
+    });
+
+    // Обновить подпись под слайдером
+    function updateInfo() {
+      const rec = RECORDS.find(r => r.id === slides[cur]?.dataset.id);
+      if (rec && info) {
+        info.innerHTML = `<span class="slide-genre">${rec.genre} · ${rec.year}</span>
+          <strong class="slide-title">${rec.title}</strong>
+          <span class="slide-artist">${rec.artist}</span>`;
+      }
+    }
+
+    // Переключить слайд
+    function go(n) {
+      slides[cur].classList.remove('active');
+      cur = (n + slides.length) % slides.length;
+      slides[cur].classList.add('active');
+      updateInfo();
+    }
+
+    updateInfo();
+    document.getElementById('hero-prev')?.addEventListener('click', () => go(cur - 1));
+    document.getElementById('hero-next')?.addEventListener('click', () => go(cur + 1));
+    setInterval(() => go(cur + 1), 5000);
+
+    // Новинки: 4 первые пластинки
+    const newGrid = document.getElementById('newGrid');
+    if (newGrid) renderCards(RECORDS.slice(0, 4), newGrid);
+  });
+</script>
 </body>
 </html>

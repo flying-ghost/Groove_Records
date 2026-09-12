@@ -1,0 +1,124 @@
+/* Скрипты магазина */
+
+/* ДАННЫЕ: пластинки */
+/* Обложки по жанрам */
+const COVERS = {
+  'ДЖАЗ':        'img/cover-jazz.jpg',
+  'РОК':         'img/cover-rock.jpg',
+  'КЛАССИКА':    'img/cover-classic.jpg',
+  'ЭЛЕКТРОНИКА': 'img/cover-electronic.jpg',
+};
+
+const RECORDS = [
+  { id:'VM-001', title:'Kind of Blue',              artist:'Miles Davis',    genre:'ДЖАЗ',        year:1959, price:4200, format:'Long Play', label:'Columbia Records',      country:'США',            condition:'Mint',      desc:'Один из самых продаваемых джазовых альбомов в истории. Переиздание на 180-граммовом виниле.' },
+  { id:'VM-002', title:'The Dark Side of the Moon', artist:'Pink Floyd',     genre:'РОК',         year:1973, price:5800, format:'Long Play', label:'Harvest Records',       country:'Великобритания', condition:'Near Mint', desc:'Один из самых продаваемых альбомов всех времён. Переиздание к 50-летию на цветном виниле.' },
+  { id:'VM-003', title:'Blue Train',                artist:'John Coltrane',  genre:'ДЖАЗ',        year:1957, price:3900, format:'Long Play', label:'Blue Note Records',     country:'США',            condition:'VG+',       desc:'Единственный альбом Колтрейна на лейбле Blue Note. Классика хард-бопа.' },
+  { id:'VM-004', title:'Rumours',                   artist:'Fleetwood Mac',  genre:'РОК',         year:1977, price:4500, format:'Long Play', label:'Warner Bros. Records',  country:'США',            condition:'Mint',      desc:'Один из самых продаваемых альбомов в истории. Переиздание на 45 RPM 180-граммовом виниле.' },
+  { id:'VM-005', title:'Autobahn',                  artist:'Kraftwerk',      genre:'ЭЛЕКТРОНИКА', year:1974, price:5200, format:'Long Play', label:'Philips Records',       country:'Германия',       condition:'Near Mint', desc:'Революционный альбом, заложивший основы электронной музыки.' },
+  { id:'VM-006', title:'Abbey Road',                artist:'The Beatles',    genre:'РОК',         year:1969, price:6200, format:'Long Play', label:'Apple Records',         country:'Великобритания', condition:'Mint',      desc:'Последний записанный альбом The Beatles. Переиздание 50-летия.' },
+  { id:'VM-007', title:'A Love Supreme',            artist:'John Coltrane',  genre:'ДЖАЗ',        year:1965, price:4800, format:'Long Play', label:'Impulse! Records',      country:'США',            condition:'VG+',       desc:'Признанный шедевр и духовное путешествие одного из величайших саксофонистов.' },
+  { id:'VM-008', title:'The Planets',               artist:'Gustav Holst',   genre:'КЛАССИКА',    year:1926, price:3500, format:'Long Play', label:'Deutsche Grammophon',   country:'Великобритания', condition:'Near Mint', desc:'Оркестровая сюита, вдохновлённая астрологическими характеристиками планет.' },
+];
+
+/* Корзина */
+let cart = JSON.parse(localStorage.getItem('gr_cart') || '[]');
+
+function saveCart() {
+  localStorage.setItem('gr_cart', JSON.stringify(cart));
+  updateCartBadges();
+}
+
+function updateCartBadges() {
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  document.querySelectorAll('.cart-badge').forEach(el => {
+    el.textContent = total;
+    el.style.display = total > 0 ? 'flex' : 'none';
+  });
+}
+
+function addToCart(id) {
+  const rec = RECORDS.find(r => r.id === id);
+  if (!rec) return;
+  const existing = cart.find(i => i.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id, title: rec.title, artist: rec.artist, price: rec.price, qty: 1 });
+  }
+  saveCart();
+  showToast(rec.title);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  saveCart();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  saveCart();
+}
+
+/* Тост */
+function showToast(title, message = 'Добавлено:') {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.querySelector('.toast-text').firstChild.textContent = message + ' ';
+  toast.querySelector('.toast-title').textContent = title;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+/* Модалка «о нас» */
+function openAbout() {
+  const overlay = document.getElementById('aboutModal');
+  if (overlay) overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeAbout() {
+  const overlay = document.getElementById('aboutModal');
+  if (overlay) overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* КАТАЛОГ: рендер карточек */
+function renderCards(list, container) {
+  if (!container) return;
+  if (list.length === 0) {
+    container.innerHTML = `<div class="catalog-empty" role="status">
+      <h2 class="catalog-empty-title">Ничего не найдено</h2>
+      <p>Попробуйте изменить запрос или выбрать другой жанр.</p>
+    </div>`;
+    return;
+  }
+  container.innerHTML = list.map(r => `
+    <div class="vinyl-card" onclick="location.href='product.html?id=${r.id}'">
+      <div class="vinyl-card-art">
+        <img src="${COVERS[r.genre]}" alt="${r.title}" class="vinyl-cover-img"/>
+        <span class="vinyl-badge">${r.format}</span>
+        <span class="vinyl-id">${r.id}</span>
+      </div>
+      <div class="vinyl-card-body">
+        <div class="vinyl-meta">${r.genre} · ${r.year}</div>
+        <div class="vinyl-title">${r.title}</div>
+        <div class="vinyl-artist">${r.artist}</div>
+        <div class="vinyl-card-footer">
+          <div class="vinyl-price">${r.price.toLocaleString('ru-RU')} <span>₽</span></div>
+          <div class="vinyl-btns">
+            <button class="vinyl-icon-btn" title="Подробнее" onclick="event.stopPropagation();location.href='product.html?id=${r.id}'"><img class="icon-image" src="img/icons/eye-icon.png" alt="Подробнее"></button>
+            <button class="vinyl-icon-btn" title="В корзину" onclick="event.stopPropagation();addToCart('${r.id}')"><img class="icon-image" src="img/icons/cart-icon.png" alt="В корзину"></button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateCartBadges();
+  document.getElementById('btnAbout')?.addEventListener('click', openAbout);
+  document.getElementById('modalClose')?.addEventListener('click', closeAbout);
+
+});
