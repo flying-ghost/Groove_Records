@@ -115,10 +115,34 @@ function renderCards(list, container) {
     </div>`).join('');
 }
 
+/* КАТАЛОГ: фильтрация */
+let activeGenre = 'ВСЕ';
+let searchQuery = '';
+let sortOrder = 'default';
+
+function filterRecords() {
+  let list = [...RECORDS];
+  if (activeGenre !== 'ВСЕ') list = list.filter(r => r.genre === activeGenre);
+  if (searchQuery) {
+    const q = searchQuery.trim().toLowerCase();
+    list = list.filter(r => r.title.toLowerCase().includes(q) || r.artist.toLowerCase().includes(q));
+  }
+  if (sortOrder === 'price-asc') list.sort((a, b) => a.price - b.price);
+  if (sortOrder === 'price-desc') list.sort((a, b) => b.price - a.price);
+  if (sortOrder === 'year-desc') list.sort((a, b) => b.year - a.year);
+  if (sortOrder === 'year-asc') list.sort((a, b) => a.year - b.year);
+  const container = document.getElementById('catalogGrid');
+  renderCards(list, container);
+  const word = list.length === 1 ? 'пластинка' : list.length > 1 && list.length < 5 ? 'пластинки' : 'пластинок';
+  document.querySelectorAll('#catalogCount, #catalogFound').forEach(el => {
+    el.textContent = `Найдено: ${list.length} ${word}`;
+  });
+}
+
 
 document.addEventListener('DOMContentLoaded', () => {
   updateCartBadges();
   document.getElementById('btnAbout')?.addEventListener('click', openAbout);
   document.getElementById('modalClose')?.addEventListener('click', closeAbout);
-
+  renderCards(RECORDS, document.getElementById('catalogGrid')); 
 });
