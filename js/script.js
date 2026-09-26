@@ -139,10 +139,52 @@ function filterRecords() {
   });
 }
 
+/* Страница каталога */
+function initCatalog() {
+  const grid = document.getElementById('catalogGrid');
+  if (!grid) return;
+
+  filterRecords();
+
+  // Жанровые вкладки
+  document.querySelectorAll('.genre-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.genre-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeGenre = btn.dataset.genre;
+      filterRecords();
+    });
+  });
+
+  // Поиск
+  const searchInput = document.getElementById('searchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value;
+      filterRecords();
+    });
+  }
+
+  document.querySelector('.btn-filters')?.addEventListener('click', event => {
+    const tabs = document.getElementById('genreTabs');
+    tabs.hidden = !tabs.hidden;
+    event.currentTarget.setAttribute('aria-expanded', String(!tabs.hidden));
+  });
+
+  // Сортировка
+  const sortSelect = document.getElementById('sortSelect');
+  if (sortSelect) {
+    sortSelect.addEventListener('change', e => {
+      sortOrder = e.target.value;
+      filterRecords();
+    });
+  }
+}
+
 
 document.addEventListener('DOMContentLoaded', () => {
   updateCartBadges();
   document.getElementById('btnAbout')?.addEventListener('click', openAbout);
   document.getElementById('modalClose')?.addEventListener('click', closeAbout);
-  renderCards(RECORDS, document.getElementById('catalogGrid')); 
+  initCatalog();
 });
