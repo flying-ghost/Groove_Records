@@ -181,10 +181,85 @@ function initCatalog() {
   }
 }
 
+/* Страница пластинки */
+function initProduct() {
+  const params = new URLSearchParams(window.location.search);
+  const id  = params.get('id') || 'VM-001';
+  const rec = RECORDS.find(r => r.id === id) || RECORDS[0];
+
+  // Заполняем поля
+  const set = (sel, val) => { const el = document.querySelector(sel); if (el) el.innerHTML = val; };
+  set('#prod-title',     rec.title);
+  set('#prod-artist',    rec.artist);
+  set('#prod-genre',     rec.genre);
+  set('#prod-year',      rec.year);
+  set('#prod-price',     rec.price.toLocaleString('ru-RU') + ' ₽');
+  set('#prod-label',     rec.label);
+  set('#prod-country',   rec.country);
+  set('#prod-format',    rec.format);
+  set('#prod-condition', rec.condition);
+  set('#prod-desc',      rec.desc);
+
+  // Главное фото
+  const artEl = document.getElementById('prod-art');
+  if (artEl) artEl.innerHTML = `<img src="${COVERS[rec.genre]}" alt="${rec.title}" style="width:100%;height:100%;object-fit:cover;">`;
+
+  // Количество
+  let qty = 1;
+  const qtyEl = document.getElementById('prod-qty');
+  document.getElementById('qty-minus')?.addEventListener('click', () => { qty = Math.max(1, qty-1); if(qtyEl) qtyEl.value = qty; });
+  document.getElementById('qty-plus')?.addEventListener('click',  () => { qty++;                     if(qtyEl) qtyEl.value = qty; });
+
+  // В корзину
+  document.getElementById('btn-add-cart')?.addEventListener('click', () => {
+    for (let i = 0; i < qty; i++) addToCart(rec.id);
+  });
+
+  // Избранное
+  const wishButton = document.querySelector('.btn-wish');
+  if (wishButton) {
+    let favorites = JSON.parse(localStorage.getItem('gr_favorites') || '[]');
+    const updateWishButton = () => {
+      const selected = favorites.includes(rec.id);
+      wishButton.setAttribute('aria-pressed', String(selected));
+      wishButton.title = selected ? 'Убрать из избранного' : 'В избранное';
+      wishButton.setAttribute('aria-label', wishButton.title);
+      wishButton.textContent = selected ? '♥' : '♡';
+    };
+    updateWishButton();
+    wishButton.addEventListener('click', () => {
+      if (favorites.includes(rec.id)) {
+        favorites = favorites.filter(id => id !== rec.id);
+        showToast(rec.title, 'Убрано из избранного:');
+      } else {
+        favorites.push(rec.id);
+        showToast(rec.title, 'В избранном:');
+      }
+      localStorage.setItem('gr_favorites', JSON.stringify(favorites));
+      updateWishButton();
+    });
+  }
+
+  // Ссылка на пластинку
+  document.querySelector('.btn-share')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast('Ссылка скопирована', 'Поделиться:');
+    } catch {
+      window.prompt('Скопируйте ссылку на пластинку', window.location.href);
+    }
+  });
+
+  // Похожие
+  const related = RECORDS.filter(r => r.id !== rec.id).slice(0, 4);
+  renderCards(related, document.getElementById('relatedGrid'));
+}
+
 
 document.addEventListener('DOMContentLoaded', () => {
   updateCartBadges();
   document.getElementById('btnAbout')?.addEventListener('click', openAbout);
   document.getElementById('modalClose')?.addEventListener('click', closeAbout);
   initCatalog();
+  initProduct();
 });
