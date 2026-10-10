@@ -255,11 +255,24 @@ function initProduct() {
   renderCards(related, document.getElementById('relatedGrid'));
 }
 
-
+/* Инициализация */
 document.addEventListener('DOMContentLoaded', () => {
   updateCartBadges();
+
+  // Модалка «О нас»
   document.getElementById('btnAbout')?.addEventListener('click', openAbout);
   document.getElementById('modalClose')?.addEventListener('click', closeAbout);
+  document.getElementById('aboutModal')?.addEventListener('click', e => {
+    if (e.target.id === 'aboutModal') closeAbout();
+  });
+
+  // Страницы
   initCatalog();
   initProduct();
+
+  // Активная ссылка в nav
+  const page = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.site-nav a').forEach(a => {
+    if (a.getAttribute('href') === page) a.classList.add('active');
+  });
 });
