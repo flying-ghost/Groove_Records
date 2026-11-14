@@ -260,7 +260,12 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCartBadges();
 
   // Модалка «О нас»
-  document.getElementById('btnAbout')?.addEventListener('click', openAbout);
+  document.querySelectorAll('#btnAbout, #btnAboutHero').forEach(button => {
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      openAbout();
+    });
+  });
   document.getElementById('modalClose')?.addEventListener('click', closeAbout);
   document.getElementById('aboutModal')?.addEventListener('click', e => {
     if (e.target.id === 'aboutModal') closeAbout();
