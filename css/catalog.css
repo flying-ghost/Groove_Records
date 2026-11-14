@@ -21,7 +21,7 @@
   letter-spacing: 0.5px;
 }
 
-/* Панель управления */
+/* Поиск и сортировка */
 .catalog-controls {
   display: flex;
   align-items: center;
@@ -47,7 +47,7 @@
   width: 100%;
   padding: 14px 18px 14px 46px;
   background: var(--bg-2);
-  border: 1px solid var(--border-2);
+  border: 1px solid var(--border);
   color: var(--text);
   font-size: 14px;
   font-family: 'Inter', sans-serif;
@@ -55,12 +55,12 @@
   transition: border-color .2s;
 }
 .catalog-search:focus { border-color: var(--gold); }
-.catalog-search::placeholder { color: var(--dim); }
+.catalog-search::placeholder { color: var(--muted); }
 
 .catalog-sort {
   padding: 14px 40px 14px 18px;
   background: var(--bg-2);
-  border: 1px solid var(--border-2);
+  border: 1px solid var(--border);
   color: var(--text);
   font-size: 13px;
   font-family: 'Inter', sans-serif;
@@ -82,7 +82,7 @@
   gap: 8px;
   padding: 14px 20px;
   background: var(--bg-2);
-  border: 1px solid var(--border-2);
+  border: 1px solid var(--border);
   color: var(--muted);
   font-size: 11px;
   letter-spacing: 1.5px;
@@ -93,7 +93,7 @@
 }
 .btn-filters:hover { border-color: var(--gold); color: var(--text); }
 
-/* Мета-строка: найдено + жанры */
+/* Количество пластинок и жанры */
 .catalog-meta {
   display: flex;
   align-items: center;
@@ -115,13 +115,14 @@
   font-size: 11px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  border: 1px solid var(--border-2);
+  border: 1px solid var(--border);
   background: transparent;
   color: var(--muted);
   cursor: pointer;
   transition: all .2s;
   font-family: 'Inter', sans-serif;
 }
+.genre-tabs[hidden] { display: none; }
 .genre-tab:hover { border-color: var(--muted); color: var(--text); }
 .genre-tab.active {
   background: var(--gold);
@@ -161,4 +162,26 @@
   font-size: 28px;
   color: var(--text);
   margin-bottom: 8px;
+}
+
+@media (max-width: 1100px) {
+  .catalog-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .catalog-hero { padding: 128px 0 32px; }
+  .catalog-page-title { font-size: clamp(48px, 13vw, 62px); }
+  .catalog-controls { align-items: stretch; flex-wrap: wrap; padding: 16px 0; }
+  .search-wrap { flex: 1 0 100%; }
+  .catalog-sort { flex: 1; min-width: 0; }
+  .btn-filters { justify-content: center; }
+  .catalog-meta { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .genre-tabs { width: 100%; overflow-x: auto; padding-bottom: 4px; }
+  .genre-tab { flex: 0 0 auto; padding: 7px 14px; }
+  .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-bottom: 48px; }
+}
+
+@media (max-width: 420px) {
+  .catalog-controls { gap: 10px; }
+  .btn-filters { padding: 14px 12px; font-size: 10px; }
 }

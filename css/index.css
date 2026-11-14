@@ -14,7 +14,7 @@
   pointer-events: none;
 }
 
-/* текст слева, визуал справа */
+/* Текст и обложка на первом экране */
 .hero-inner {
   display: flex;
   align-items: center;
@@ -24,7 +24,7 @@
   padding: 120px 0 80px;
 }
 
-.hero-text { flex: 0 0 520px; }
+.hero-text { flex: 1; min-width: 0; }
 
 .hero-eyebrow {
   display: flex;
@@ -53,15 +53,16 @@
   max-width: 440px;
 }
 
-/* кнопки рядом */
+/* Кнопки на первом экране */
 .hero-actions {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 16px;
   margin-bottom: 64px;
 }
 
-/* статы в строку */
+/* Статистика магазина */
 .hero-stats {
   display: flex;
   gap: 48px;
@@ -72,7 +73,7 @@
   font-family: 'Cormorant Garamond', serif;
   font-weight: 600;
   font-size: clamp(32px, 3vw, 52px);
-  color: var(--price);
+  color: var(--gold);
   line-height: 1;
 }
 .stat-label {
@@ -83,9 +84,10 @@
   text-transform: uppercase;
 }
 
-/* Правая часть hero */
+/* Обложка на первом экране */
 .hero-visual {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -95,7 +97,8 @@
 
 /* Слайдер */
 .hero-slider {
-  width: min(480px, 42vw);
+  width: 100%;
+  max-width: 480px;
   aspect-ratio: 1;
   position: relative;
 }
@@ -108,7 +111,7 @@
 }
 .hero-slide.active { opacity: 1; }
 
-/* стрелки рядом */
+/* Кнопки переключения слайдов */
 .hero-slider-controls {
   display: flex;
   gap: 12px;
@@ -116,7 +119,7 @@
 .slider-btn {
   width: 44px; height: 44px;
   background: var(--bg-2);
-  border: 1px solid var(--border-2);
+  border: 1px solid var(--border);
   color: var(--text);
   font-size: 18px;
   cursor: pointer;
@@ -140,7 +143,7 @@
 /* Новинки */
 .new-section { padding: 100px 0; }
 
-/* заголовок + кнопка */
+/* Заголовок раздела */
 .section-header {
   display: flex;
   align-items: flex-end;
@@ -148,7 +151,7 @@
   margin-bottom: 40px;
 }
 
-/* карточки в строку */
+/* Карточки новинок */
 .new-grid {
   display: flex;
   gap: 20px;
@@ -165,7 +168,7 @@
 .why-section .section-label  { margin-bottom: 6px; }
 .why-section .section-title  { margin-bottom: 48px; }
 
-/* 4 блока в строку */
+/* Преимущества магазина */
 .why-features {
   display: flex;
   gap: 0;
@@ -185,14 +188,14 @@
 .cta-section {
   padding: 100px 0;
 }
-/* текст + кнопка на одной строке */
+/* Блок перехода в каталог */
 .cta-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 60px;
   padding: 60px;
-  border: 1px solid var(--border-2);
+  border: 1px solid var(--border);
   background: var(--bg-2);
 }
 .cta-title {
@@ -202,3 +205,45 @@
   margin: 10px 0 12px;
 }
 .cta-text { font-size: 15px; color: var(--muted); max-width: 500px; }
+
+@media (max-width: 1100px) {
+  .hero-inner { gap: 36px; }
+  .hero-text { flex-basis: 0; }
+  .hero-stats { gap: 28px; }
+  .why-feature { padding: 0 24px; }
+}
+
+@media (max-width: 991px) {
+  .hero { min-height: auto; }
+  .hero-inner { flex-direction: column; align-items: stretch; gap: 48px; padding: 72px 0 56px; }
+  .hero-text { flex-basis: auto; }
+  .hero-title { font-size: clamp(52px, 15vw, 68px); }
+  .hero-subtitle { font-size: 16px; margin-bottom: 32px; }
+  .hero-actions { flex-wrap: wrap; margin-bottom: 40px; }
+  .hero-stats { gap: 16px; padding-top: 28px; }
+  .stat-label { font-size: 10px; }
+  .hero-slider { width: min(100%, 420px); }
+
+  .new-section,
+  .why-section,
+  .cta-section { padding: 64px 0; }
+  .section-header { align-items: flex-start; flex-direction: column; gap: 24px; margin-bottom: 28px; }
+  .new-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .why-section .section-title { margin-bottom: 32px; }
+  .why-features { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  .why-feature,
+  .why-feature:first-child,
+  .why-feature:last-child { padding: 0; border: none; }
+  .cta-inner { align-items: flex-start; flex-direction: column; gap: 28px; padding: 32px 24px; }
+  .cta-title { font-size: 36px; }
+}
+
+@media (max-width: 420px) {
+  .hero-eyebrow { margin-bottom: 18px; }
+  .hero-eyebrow-label { font-size: 9px; letter-spacing: 1.7px; }
+  .hero-actions { align-items: stretch; flex-direction: column; }
+  .hero-actions .btn { justify-content: center; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .stat-num { font-size: 30px; }
+  .why-features { grid-template-columns: 1fr; }
+}

@@ -1,6 +1,7 @@
 /* Страница пластинки */
 
 .product-page { padding: 100px 0 80px; }
+.product-page .row { --bs-gutter-x: 32px; --bs-gutter-y: 0; }
 
 /* Хлебные крошки */
 .breadcrumb {
@@ -13,7 +14,7 @@
 }
 .breadcrumb a { color: var(--muted); transition: color .2s; }
 .breadcrumb a:hover { color: var(--text); }
-.breadcrumb-sep { color: var(--dim); }
+.breadcrumb-sep { color: var(--muted); }
 .breadcrumb-cur { color: var(--gold); }
 
 /* Назад */
@@ -55,7 +56,7 @@
 }
 .product-tag {
   padding: 5px 14px;
-  border: 1px solid var(--border-2);
+  border: 1px solid var(--border);
   font-size: 11px;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -107,7 +108,7 @@
   font-size: 10px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--dim);
+  color: var(--muted);
   margin-bottom: 4px;
 }
 .spec-value { font-size: 15px; color: var(--text); }
@@ -137,7 +138,7 @@
   font-family: 'Cormorant Garamond', serif;
   font-weight: 600;
   font-size: clamp(36px, 3vw, 48px);
-  color: var(--price);
+  color: var(--gold);
   line-height: 1;
 }
 .product-stock {
@@ -163,7 +164,7 @@
 .qty-btn {
   width: 38px; height: 38px;
   background: var(--bg-3);
-  border: 1px solid var(--border-2);
+  border: 1px solid var(--border);
   color: var(--text);
   font-size: 18px;
   cursor: pointer;
@@ -175,8 +176,8 @@
 .qty-num {
   width: 52px; height: 38px;
   background: var(--bg-3);
-  border-top: 1px solid var(--border-2);
-  border-bottom: 1px solid var(--border-2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   color: var(--text);
   text-align: center;
   font-size: 16px;
@@ -213,7 +214,7 @@
 .btn-wish, .btn-share {
   width: 52px;
   background: var(--bg-3);
-  border: 1px solid var(--border-2);
+  border: 1px solid var(--border);
   color: var(--muted);
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
@@ -231,4 +232,31 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
   margin-top: 36px;
+}
+
+@media (max-width: 991px) {
+  .product-page { padding: 100px 0 48px; }
+  .breadcrumb { flex-wrap: wrap; margin-bottom: 16px; }
+  .btn-back { margin-bottom: 28px; }
+  .product-page .row { row-gap: 32px; }
+  .product-page .col-5,
+  .product-page .col-7 { width: 100%; }
+  .product-title { font-size: clamp(42px, 13vw, 56px); }
+  .product-purchase { padding: 22px; }
+  .related-section { padding: 56px 0; }
+  .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+}
+
+@media (max-width: 767px) {
+  .product-page { padding-top: 128px; }
+}
+
+@media (max-width: 420px) {
+  .product-specs { gap: 16px; }
+  .product-purchase { padding: 18px; }
+  .purchase-price-row { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .purchase-actions { flex-wrap: wrap; }
+  .btn-add-cart { flex-basis: 100%; }
+  .btn-wish,
+  .btn-share { height: 46px; flex: 1; }
 }
