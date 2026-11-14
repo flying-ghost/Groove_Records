@@ -96,7 +96,7 @@ function renderCards(list, container) {
   container.innerHTML = list.map(r => `
     <div class="vinyl-card" onclick="location.href='product.html?id=${r.id}'">
       <div class="vinyl-card-art">
-        <img src="${COVERS[r.genre]}" alt="${r.title}" class="vinyl-cover-img"/>
+        <img src="${COVERS[r.genre]}" alt="${r.title}" class="vinyl-cover-img">
         <span class="vinyl-badge">${r.format}</span>
         <span class="vinyl-id">${r.id}</span>
       </div>
@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCatalog();
   initProduct();
 
-  // Активная ссылка в nav
+  // Подсвечиваем текущую страницу в меню
   const page = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.site-nav a').forEach(a => {
     if (a.getAttribute('href') === page) a.classList.add('active');

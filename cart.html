@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Корзина — Groove Records</title>
-  <link rel="stylesheet" href="css/style.css"/>
-  <link rel="stylesheet" href="css/cart.css"/>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cart.css">
 </head>
 <body>
 
@@ -21,8 +21,6 @@
     </a>
     <nav class="site-nav">
       <a href="index.html">Главная</a>
-      <a href="catalog.html">Каталог</a>
-      <a href="cart.html" class="active">Корзина</a>
       <a href="#" id="btnAbout">О нас</a>
     </nav>
     <div class="header-actions">
@@ -45,14 +43,14 @@
       <p class="cart-page-sub" id="cartCount">Загрузка…</p>
     </div>
 
-    <!-- Пустая корзина (вне layout, центрируется на всю ширину) -->
+    <!-- Сообщение для пустой корзины -->
     <div class="cart-empty" id="cartEmpty" style="display:none">
       <div class="cart-empty-title">Корзина пуста</div>
       <p class="cart-empty-text">Добавьте пластинки из каталога, чтобы оформить заказ.</p>
       <a href="catalog.html" class="btn btn-gold">Перейти в каталог</a>
     </div>
 
-    <!-- товары слева + итог справа -->
+    <!-- Товары и итог заказа -->
     <div class="cart-layout" id="cartLayout" style="display:none">
 
       <!-- Левая колонка: список -->
@@ -210,7 +208,7 @@
           return `
           <div class="cart-item" id="ci-${item.id}">
             <div class="cart-item-art">
-              ${cover ? `<img src="${cover}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;"/>` : ''}
+              ${cover ? `<img src="${cover}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;">` : ''}
             </div>
             <div class="cart-item-info">
               <div class="cart-item-title">${item.title}</div>
