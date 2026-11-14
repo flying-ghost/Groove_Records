@@ -21,8 +21,6 @@
     </a>
     <nav class="site-nav">
       <a href="index.html">Главная</a>
-      <a href="catalog.html">Каталог</a>
-      <a href="cart.html">Корзина</a>
       <a href="#" id="btnAbout">О нас</a>
     </nav>
     <div class="header-actions">
@@ -54,7 +52,7 @@
       <a href="catalog.html" class="btn btn-gold">Продолжить покупки</a>
     </div>
 
-    <!-- форма слева + сводка справа -->
+    <!-- Форма и сводка заказа -->
     <div class="checkout-layout" id="checkoutLayout">
 
       <!-- Левая колонка: форма -->
@@ -70,22 +68,26 @@
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="firstName">Имя *</label>
-                <input class="form-input" id="firstName" type="text" placeholder="Иван" required>
+                <input class="form-input" id="firstName" type="text" placeholder="Иван" aria-describedby="firstName-error" required>
+                <span class="form-error" id="firstName-error" hidden>Введите имя.</span>
               </div>
               <div class="form-group">
                 <label class="form-label" for="lastName">Фамилия *</label>
-                <input class="form-input" id="lastName" type="text" placeholder="Петров" required>
+                <input class="form-input" id="lastName" type="text" placeholder="Петров" aria-describedby="lastName-error" required>
+                <span class="form-error" id="lastName-error" hidden>Введите фамилию.</span>
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="email">Email *</label>
-                <input class="form-input" id="email" type="email" placeholder="ivan@mail.ru" required>
+                <input class="form-input" id="email" type="email" placeholder="ivan@mail.ru" aria-describedby="email-error" required>
+                <span class="form-error" id="email-error" hidden>Введите email в формате ivan@mail.ru.</span>
               </div>
               <div class="form-group">
                 <label class="form-label" for="phone">Телефон *</label>
-                <input class="form-input" id="phone" type="tel" placeholder="+7 (999) 000-00-00" required>
+                <input class="form-input" id="phone" type="tel" placeholder="+7 (999) 000-00-00" aria-describedby="phone-error" required>
+                <span class="form-error" id="phone-error" hidden>Введите номер телефона.</span>
               </div>
             </div>
           </div>
@@ -98,13 +100,14 @@
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="deliveryType">Способ доставки *</label>
-                <select class="form-select" id="deliveryType" required>
+                <select class="form-select" id="deliveryType" aria-describedby="deliveryType-error" required>
                   <option value="">Выберите способ</option>
                   <option value="courier">Курьер по Москве (бесплатно)</option>
                   <option value="pickup">Самовывоз — ул. Арбат, 12</option>
                   <option value="post">Почта России</option>
                   <option value="cdek">СДЭК</option>
                 </select>
+                <span class="form-error" id="deliveryType-error" hidden>Выберите способ доставки.</span>
               </div>
             </div>
 
@@ -277,9 +280,32 @@
 
     // Отправка формы
     const form = document.getElementById('checkoutForm');
+    const requiredFields = [...form.querySelectorAll('[required]')];
+    let showErrors = false;
+
+    function validateField(field) {
+      const isValid = field.validity.valid && field.value.trim() !== '';
+      const error = document.getElementById(field.getAttribute('aria-describedby'));
+      error.hidden = isValid;
+      field.setAttribute('aria-invalid', String(!isValid));
+      return isValid;
+    }
+
+    function updateFieldError(event) {
+      if (showErrors && requiredFields.includes(event.target)) validateField(event.target);
+    }
+
+    form.addEventListener('input', updateFieldError);
+    form.addEventListener('change', updateFieldError);
+
     form?.addEventListener('submit', e => {
       e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
+      showErrors = true;
+      const invalidFields = requiredFields.filter(field => !validateField(field));
+      if (invalidFields.length) {
+        invalidFields[0].focus();
+        return;
+      }
 
       const orderNum = Math.floor(10000 + Math.random() * 90000);
       document.getElementById('successOrderNum').textContent = orderNum;
